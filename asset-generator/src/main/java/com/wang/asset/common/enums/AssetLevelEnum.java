@@ -2,38 +2,34 @@ package com.wang.asset.common.enums;
 
 import lombok.Getter;
 
-/**
- * 素材等级枚举
- * 等级影响边框特效的华丽程度
- */
 @Getter
 public enum AssetLevelEnum {
-
-    LEVEL_1(1, "普通", "无特效边框"),
-    LEVEL_2(2, "优秀", "绿色光效边框"),
-    LEVEL_3(3, "稀有", "蓝色光效边框"),
-    LEVEL_4(4, "史诗", "紫色光效边框"),
-    LEVEL_5(5, "传说", "金色光效边框");
-
+    
+    LEVEL_1(1, "普通", "#C0C0C0", 2, "2px solid #C0C0C0"),
+    LEVEL_2(2, "优秀", "#4169E1", 3, "3px solid #4169E1"),
+    LEVEL_3(3, "稀有", "#9932CC", 3, "3px solid #9932CC"),
+    LEVEL_4(4, "史诗", "#FFD700", 4, "4px solid #FFD700"),
+    LEVEL_5(5, "传说", "#FF4500", 5, "5px solid #FF4500");
+    
     private final int level;
     private final String name;
-    private final String description;
-
-    AssetLevelEnum(int level, String name, String description) {
+    private final String borderColor;
+    private final int borderWidth;
+    private final String borderStyle;
+    
+    AssetLevelEnum(int level, String name, String borderColor, 
+                   int borderWidth, String borderStyle) {
         this.level = level;
         this.name = name;
-        this.description = description;
+        this.borderColor = borderColor;
+        this.borderWidth = borderWidth;
+        this.borderStyle = borderStyle;
     }
-
-    /**
-     * 根据 level 获取枚举
-     */
+    
     public static AssetLevelEnum fromLevel(int level) {
         for (AssetLevelEnum e : values()) {
-            if (e.level == level) {
-                return e;
-            }
+            if (e.level == level) return e;
         }
-        throw new IllegalArgumentException("无效等级: " + level);
+        return LEVEL_1;
     }
 }
