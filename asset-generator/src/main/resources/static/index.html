@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2D游戏素材生成器 | Game Asset Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Press+Start+2P&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- 背景效果层 -->
+    <div class="bg-grid"></div>
+    <div class="scanline"></div>
+    
+    <!-- 主容器 -->
+    <div class="container">
+        <!-- 头部 -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">⚔️</span>
+                <h1 class="logo-text">PIXEL<span class="highlight">FORGE</span></h1>
+            </div>
+            <p class="tagline">AI 驱动的 2D 游戏素材生成器</p>
+        </header>
+
+        <!-- 主内容区 -->
+        <main class="main-content">
+            <!-- 左侧：生成面板 -->
+            <section class="panel generate-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">
+                        <span class="title-icon">🎨</span>
+                        素材生成
+                    </h2>
+                </div>
+                
+                <div class="panel-body">
+                    <!-- 风格选择 -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <span class="label-icon">✦</span>
+                            风格选择
+                        </label>
+                        <div class="style-grid" id="styleGrid">
+                            <!-- 动态加载 -->
+                        </div>
+                    </div>
+
+                    <!-- 尺寸选择 -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <span class="label-icon">📐</span>
+                            尺寸选择
+                        </label>
+                        <div class="size-grid" id="sizeGrid">
+                            <!-- 动态加载 -->
+                        </div>
+                    </div>
+
+                    <!-- 素材类型 -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <span class="label-icon">🏷️</span>
+                            素材类型
+                        </label>
+                        <div class="type-selector" id="typeSelector">
+                            <button class="type-btn active" data-type="character">👤 角色</button>
+                            <button class="type-btn" data-type="ui">🖼️ UI</button>
+                            <button class="type-btn" data-type="item">⚔️ 道具</button>
+                        </div>
+                    </div>
+
+                    <!-- 等级选择 -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <span class="label-icon">⭐</span>
+                            素材等级
+                        </label>
+                        <div class="level-selector" id="levelSelector">
+                            <button class="level-btn" data-level="1">1</button>
+                            <button class="level-btn" data-level="2">2</button>
+                            <button class="level-btn active" data-level="3">3</button>
+                            <button class="level-btn" data-level="4">4</button>
+                            <button class="level-btn" data-level="5">5</button>
+                        </div>
+                    </div>
+
+                    <!-- 提示词输入 -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            <span class="label-icon">✍️</span>
+                            描述素材
+                        </label>
+                        <div class="prompt-wrapper">
+                            <textarea 
+                                id="promptInput" 
+                                class="prompt-input" 
+                                placeholder="描述你想要的素材，例如：手持长剑的骑士，穿着银色盔甲..."
+                                rows="3"
+                            ></textarea>
+                            <div class="prompt-counter">
+                                <span id="charCount">0</span> / 200
+                            </div>
+                        </div>
+                        <div class="prompt-suggestions">
+                            <span class="suggestion-label">快捷描述：</span>
+                            <button class="suggestion-tag" data-prompt="手持长剑的骑士">骑士</button>
+                            <button class="suggestion-tag" data-prompt="魔法师施法">法师</button>
+                            <button class="suggestion-tag" data-prompt="像素风格的宝箱">宝箱</button>
+                            <button class="suggestion-tag" data-prompt="游戏UI按钮">按钮</button>
+                        </div>
+                    </div>
+
+                    <!-- 生成按钮 -->
+                    <button class="generate-btn" id="generateBtn">
+                        <span class="btn-icon">⚡</span>
+                        <span class="btn-text">生成素材</span>
+                        <span class="btn-loading"></span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 右侧：预览面板 -->
+            <section class="panel preview-panel">
+                <div class="panel-header">
+                    <h2 class="panel-title">
+                        <span class="title-icon">👁️</span>
+                        素材预览
+                    </h2>
+                </div>
+                
+                <div class="panel-body">
+                    <div class="preview-area" id="previewArea">
+                        <div class="preview-placeholder">
+                            <div class="placeholder-icon">🎮</div>
+                            <p class="placeholder-text">生成的素材将在这里显示</p>
+                            <p class="placeholder-hint">选择风格、尺寸，输入描述后点击生成</p>
+                        </div>
+                    </div>
+                    
+                    <!-- 生成结果信息 -->
+                    <div class="result-info" id="resultInfo" style="display: none;">
+                        <div class="info-row">
+                            <span class="info-label">风格：</span>
+                            <span class="info-value" id="resultStyle">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">尺寸：</span>
+                            <span class="info-value" id="resultSize">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">等级：</span>
+                            <span class="info-value" id="resultLevel">-</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label">类型：</span>
+                            <span class="info-value" id="resultType">-</span>
+                        </div>
+                    </div>
+
+                    <!-- 操作按钮 -->
+                    <div class="action-buttons" id="actionButtons" style="display: none;">
+                        <button class="action-btn download-btn" id="downloadBtn">
+                            <span class="btn-icon">📥</span>
+                            下载 PNG
+                        </button>
+                        <button class="action-btn copy-btn" id="copyBtn">
+                            <span class="btn-icon">📋</span>
+                            复制图片
+                        </button>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- 历史记录面板 -->
+        <section class="panel history-panel">
+            <div class="panel-header">
+                <h2 class="panel-title">
+                    <span class="title-icon">📜</span>
+                    生成历史
+                </h2>
+                <button class="refresh-btn" id="refreshHistory">
+                    <span>🔄</span> 刷新
+                </button>
+            </div>
+            
+            <div class="panel-body">
+                <div class="history-grid" id="historyGrid">
+                    <!-- 动态加载 -->
+                </div>
+                
+                <div class="pagination" id="pagination">
+                    <button class="page-btn" id="prevPage" disabled>◀ 上一页</button>
+                    <span class="page-info">第 <span id="currentPage">1</span> 页</span>
+                    <button class="page-btn" id="nextPage">下一页 ▶</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 页脚 -->
+        <footer class="footer">
+            <p>Powered by <span class="highlight">Spring AI</span> + <span class="highlight">通义万相</span></p>
+            <p class="copyright">© 2024 PixelForge - 2D Game Asset Generator</p>
+        </footer>
+    </div>
+
+    <!-- Toast 通知 -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- 模态框 -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h3 class="modal-title" id="modalTitle">素材详情</h3>
+                <button class="modal-close" id="modalClose">✕</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+                <!-- 动态内容 -->
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
