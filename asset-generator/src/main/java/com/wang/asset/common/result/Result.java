@@ -1,6 +1,5 @@
 package com.wang.asset.common.result;
 
-import com.wang.asset.common.ResultCode;
 import lombok.Data;
 
 import java.io.Serializable;

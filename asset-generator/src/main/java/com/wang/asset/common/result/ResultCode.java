@@ -1,4 +1,4 @@
-package com.wang.asset.common;
+package com.wang.asset.common.result;
 
 import lombok.Getter;
 
