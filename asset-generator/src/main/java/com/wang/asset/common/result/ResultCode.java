@@ -39,7 +39,8 @@ public enum ResultCode {
     GENERATE_BUSY(20005, "系统繁忙，生成队列已满"),
     CONTENT_VIOLATION(20006, "描述内容违规，请修改后重试"),
     TYPE_NOT_FOUND(20007,"要生成的类型不存在"),
-    RECORD_NOT_FOUND(20008,"记录不存在");
+    RECORD_NOT_FOUND(20008,"记录不存在"),
+    GENERATE_ERROR(20009,"生成错误" );
 
     private final int code;
     private final String message;
