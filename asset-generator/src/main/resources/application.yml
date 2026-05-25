@@ -41,9 +41,9 @@ spring:
   # ========== Redis配置 ==========
   data:
     redis:
-      host: ${REDIS_HOST:localhost}
-      port: ${REDIS_PORT:6379}
-      password: ${REDIS_PASSWORD:}
+      host: 192.168.150.101
+      port: 6379
+      password:
       database: 0
       timeout: 10000ms
       lettuce:
@@ -93,11 +93,13 @@ mybatis-plus:
       logic-delete-field: deleted
       logic-delete-value: 1
       logic-not-delete-value: 0
+      logic-delete-enabled=false:
   configuration:
     map-underscore-to-camel-case: true
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
     cache-enabled: false
     call-setters-on-nulls: true
+
 
 # ========== 日志配置 ==========
 logging:
