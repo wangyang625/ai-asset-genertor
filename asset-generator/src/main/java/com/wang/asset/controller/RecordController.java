@@ -6,7 +6,9 @@ import com.wang.asset.common.result.PageResult;
 import com.wang.asset.common.result.Result;
 import com.wang.asset.domain.vo.GenerationRecordVO;
 import com.wang.asset.service.IGenerationService;
+import jakarta.annotation.Resource;
 import lombok.RequiredArgsConstructor;
+import org.springframework.core.io.FileSystemResource;
 import org.springframework.web.bind.annotation.*;
 
 /**
@@ -25,7 +27,7 @@ public class RecordController  {
     @GetMapping("/list")
     public Result<PageResult<GenerationRecordVO>> list(
             @RequestParam(defaultValue = "1") Long pageNum,
-            @RequestParam(defaultValue = "10") Long pageSize) {
+            @RequestParam(defaultValue = "14") Long pageSize) {
         IPage<GenerationRecordVO> page = generationService.listRecords(pageNum, pageSize);
         return Result.success(PageResult.of(page));
     }
@@ -39,4 +41,5 @@ public class RecordController  {
         GenerationRecordVO vo = generationService.getRecordDetail(id);
         return Result.success(vo);
     }
+
 }
