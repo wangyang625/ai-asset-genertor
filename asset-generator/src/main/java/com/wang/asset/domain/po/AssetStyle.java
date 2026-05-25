@@ -94,6 +94,8 @@ public class AssetStyle implements Serializable {
      * 扩展字段，存储额外配置（JSON格式）
      */
     private String extJson;
-
-
+   /**
+    * 是否被逻辑删除
+    */
+    private Integer deleted;
 }

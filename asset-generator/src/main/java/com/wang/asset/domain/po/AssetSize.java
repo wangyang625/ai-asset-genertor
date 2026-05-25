@@ -100,5 +100,9 @@ public class AssetSize implements Serializable {
      */
     private String extJson;
 
+    /**
+     * 扩展字段，存储额外配置（JSON格式）
+     */
+    private Integer deleted;
 
 }
