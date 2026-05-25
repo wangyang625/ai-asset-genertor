@@ -1,8 +1,8 @@
 # game-asset-generator
 
 视频演示链接：
-1. Bilibili：待上传
-2. Douyin：待上传
+1. Bilibili:https://www.bilibili.com/video/BV1ugGR6MEdV/
+2. Douyin:https://v.douyin.com/0RqkUEp04Es/ Z@z.Ty WMw:/ 10/08 :8pm
 
 ---
 
