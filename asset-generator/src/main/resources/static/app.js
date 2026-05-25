@@ -217,7 +217,7 @@ function renderPreview(asset) {
     elements.previewArea.innerHTML = `<img src="${asset.imageUrl}" alt="素材" class="preview-image">`;
     elements.previewArea.classList.add('has-image');
 
-    document.getElementById('resultStyle').textContent = asset.styleName || '-';
+    document.getElementById('resultStyle').textContent = asset.styleName ;
     document.getElementById('resultLevel').textContent = '⭐'.repeat(asset.level || state.selectedLevel);
     document.getElementById('resultType').textContent = getTypeName(state.selectedType);
 
