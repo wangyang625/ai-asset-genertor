@@ -1,9 +1,8 @@
 package com.wang.asset.domain.dto;
 
-import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.*;
 import lombok.Data;
 
-import javax.validation.constraints.*;
 
 /**
  * 素材生成请求
