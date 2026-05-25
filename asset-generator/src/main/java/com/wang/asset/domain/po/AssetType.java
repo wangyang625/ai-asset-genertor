@@ -80,5 +80,10 @@ public class AssetType implements Serializable {
     @TableField(fill = FieldFill.INSERT_UPDATE)
     private LocalDateTime updateTime;
 
+    /**
+     * 逻辑删除
+     */
+    @TableField(fill = FieldFill.INSERT_UPDATE)
+    private Integer deleted;
 
 }

@@ -2,6 +2,9 @@ package com.wang.asset.service;
 
 import com.wang.asset.domain.po.AssetSize;
 import com.baomidou.mybatisplus.extension.service.IService;
+import jakarta.validation.constraints.NotNull;
+
+import java.util.List;
 
 /**
  * <p>
@@ -13,4 +16,7 @@ import com.baomidou.mybatisplus.extension.service.IService;
  */
 public interface IAssetSizeService extends IService<AssetSize> {
 
+    List<AssetSize> listActiveSizes();
+
+    AssetSize getSizeById(Long id);
 }
