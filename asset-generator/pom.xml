@@ -37,6 +37,7 @@
     <!-- ==================== 依赖管理 ==================== -->
     <dependencyManagement>
         <dependencies>
+
             <!-- Spring AI BOM：统一管理 Spring AI 相关依赖版本 -->
             <dependency>
                 <groupId>org.springframework.ai</groupId>
@@ -190,6 +191,7 @@
                 <enabled>false</enabled>
             </snapshots>
         </repository>
+
     </repositories>
 
 </project>
