@@ -37,8 +37,9 @@ public class RecordController  {
      * GET /api/record/{id}
      */
     @GetMapping("/{id}")
-    public Result<GenerationRecordVO> detail(@PathVariable Long id) {
-        GenerationRecordVO vo = generationService.getRecordDetail(id);
+    public Result<GenerationRecordVO> detail(@PathVariable String id) {
+        Long newId = Long.valueOf(id);
+        GenerationRecordVO vo = generationService.getRecordDetail(newId);
         return Result.success(vo);
     }
 

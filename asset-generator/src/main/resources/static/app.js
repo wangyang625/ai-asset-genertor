@@ -271,7 +271,7 @@ function renderHistory(records) {
     }
 
     elements.historyGrid.innerHTML = records.map(r => `
-        <div class="history-card" data-id="${r.id}">
+        <div class="history-card" data-id="${String(r.id)}">
             <img src="${r.imageUrl}" alt="${r.userPrompt}" class="history-card-image">
             <div class="history-card-info"><p class="history-card-prompt">${r.userPrompt}</p></div>
             <div class="history-card-level">Lv.${r.level}</div>
@@ -279,7 +279,7 @@ function renderHistory(records) {
     `).join('');
 
     elements.historyGrid.querySelectorAll('.history-card').forEach(card => {
-        card.addEventListener('click', () => showAssetDetail(parseInt(card.dataset.id)));
+        card.addEventListener('click', () => showAssetDetail(card.dataset.id));
     });
 }
 
@@ -290,20 +290,21 @@ function updatePagination() {
 }
 
 async function showAssetDetail(id) {
+    const realId = String(id);
     try {
-        const r = await fetchAPI(`/record/${id}`);
+        const r = await fetchAPI(`/record/${String(realId)}`);
         elements.modalTitle.textContent = '素材详情';
         elements.modalBody.innerHTML = `
             <img src="${r.imageUrl}" alt="" class="modal-image">
             <div class="modal-info">
                 <div class="modal-info-row"><span class="modal-info-label">描述：</span><span class="modal-info-value">${r.userPrompt}</span></div>
-                <div class="modal-info-row"><span class="modal-info-label">风格：</span><span class="modal-info-value">${r.styleName || '-'}</span></div>
+                <div class="modal-info-row"><span class="modal-info-label">风格：</span><span class="modal-info-value">${r.styleName }</span></div>
                 <div class="modal-info-row"><span class="modal-info-label">等级：</span><span class="modal-info-value">${'⭐'.repeat(r.level)}</span></div>
                 <div class="modal-info-row"><span class="modal-info-label">类型：</span><span class="modal-info-value">${getTypeName(r.assetType)}</span></div>
                 <div class="modal-info-row"><span class="modal-info-label">时间：</span><span class="modal-info-value">${formatDate(r.createTime)}</span></div>
             </div>
             <div class="modal-actions">
-                <button class="action-btn download-btn" onclick="downloadAssetById(${r.id})">📥 下载 PNG</button>
+                <button class="action-btn download-btn" onclick="downloadAssetById(${r.realId})">📥 下载 PNG</button>
             </div>
         `;
         openModal();
@@ -311,8 +312,9 @@ async function showAssetDetail(id) {
 }
 
 async function downloadAssetById(id) {
+    const realId = String(id);
     try {
-        const res = await fetch(CONFIG.API_BASE_URL + '/download/' + id);
+        const res = await fetch(CONFIG.API_BASE_URL + '/download/' + realId);
         const blob = await res.blob();
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
