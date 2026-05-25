@@ -72,3 +72,27 @@
 ---
 
 ## 📁 项目结构
+
+* game-asset-generator/
+* ├── src/main/java/com/wang/asset/ # 后端 Java 代码
+* │ ├── controller/ # 接口层
+* │ ├── service/impl/ # 业务逻辑层
+* │ ├── mapper/ # 数据访问层
+* │ ├── domain/ # 实体类
+* │ └── common/ # 通用工具类
+* ├── src/main/resources/
+* │ ├── static/ # 前端静态文件
+* │ ├── application.yml # 配置文件
+* │ └── sql/ # 数据库脚本
+* └── pom.xml # Maven 依赖配置
+## 💡 后续计划
+- 支持更多 AI 模型接入
+- 支持素材批量生成
+- 支持素材编辑、二次修改
+- 支持团队协作、素材库共享
+- 支持更多导出格式（GIF、Sprite Sheet）
+
+---
+
+## 📞 问题反馈
+如有问题，欢迎在 Gitee 提交 Issue，我会及时回复！
