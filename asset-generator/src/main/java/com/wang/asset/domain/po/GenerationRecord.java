@@ -135,5 +135,9 @@ public class GenerationRecord implements Serializable {
     @TableField(fill = FieldFill.INSERT_UPDATE)
     private LocalDateTime updateTime;
 
+    /**
+     * 是否来自缓存：0-否，1-是
+     */
+    private Integer deleted;
 
 }
