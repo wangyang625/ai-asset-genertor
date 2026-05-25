@@ -5,7 +5,7 @@ import com.wang.asset.domain.dto.GenerateRequest;
 import com.wang.asset.domain.po.GenerationRecord;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.wang.asset.domain.vo.GenerationRecordVO;
-import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.Resource;
 
 /**
  * <p>
@@ -23,5 +23,5 @@ public interface IGenerationService extends IService<GenerationRecord> {
 
     GenerationRecordVO getRecordDetail(Long id);
 
-    FileSystemResource getImageFile(Long id);
+    Resource getImageFile(Long id);
 }

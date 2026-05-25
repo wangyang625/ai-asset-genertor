@@ -11,6 +11,7 @@ import com.wang.asset.service.IAssetTypeService;
 import com.wang.asset.service.IGenerationService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.Resource;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -65,7 +66,7 @@ public class AssetConfigController {
     }
 
     @GetMapping("/download/{id}")
-    public FileSystemResource download(@PathVariable Long id) {
+    public Resource download(@PathVariable Long id) {
         return generationService.getImageFile(id);
     }
 

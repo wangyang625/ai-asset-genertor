@@ -292,19 +292,19 @@ function updatePagination() {
 async function showAssetDetail(id) {
     const realId = String(id);
     try {
-        const r = await fetchAPI(`/record/${String(realId)}`);
+        const r = await fetchAPI(`/record/${realId}`);
         elements.modalTitle.textContent = '素材详情';
         elements.modalBody.innerHTML = `
             <img src="${r.imageUrl}" alt="" class="modal-image">
             <div class="modal-info">
                 <div class="modal-info-row"><span class="modal-info-label">描述：</span><span class="modal-info-value">${r.userPrompt}</span></div>
-                <div class="modal-info-row"><span class="modal-info-label">风格：</span><span class="modal-info-value">${r.styleName }</span></div>
+                <div class="modal-info-row"><span class="modal-info-label">风格：</span><span class="modal-info-value">${r.styleName}</span></div>
                 <div class="modal-info-row"><span class="modal-info-label">等级：</span><span class="modal-info-value">${'⭐'.repeat(r.level)}</span></div>
-                <div class="modal-info-row"><span class="modal-info-label">类型：</span><span class="modal-info-value">${getTypeName(r.assetType)}</span></div>
+                <div class="modal-info-row"><span class="modal-info-label">类型：</span><span class="modal-info-value">${getTypeName(r.typeCode)}</span></div>
                 <div class="modal-info-row"><span class="modal-info-label">时间：</span><span class="modal-info-value">${formatDate(r.createTime)}</span></div>
             </div>
             <div class="modal-actions">
-                <button class="action-btn download-btn" onclick="downloadAssetById(${r.realId})">📥 下载 PNG</button>
+                <button class="action-btn download-btn" onclick="downloadAssetById('${realId}')">📥 下载 PNG</button>
             </div>
         `;
         openModal();
