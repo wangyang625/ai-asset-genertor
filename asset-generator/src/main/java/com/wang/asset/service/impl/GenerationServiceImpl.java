@@ -19,9 +19,12 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.FileSystemResource;
+import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.io.File;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.time.LocalDate;
@@ -127,6 +130,17 @@ public class GenerationServiceImpl extends ServiceImpl<GenerationRecordMapper, G
         AssetSize size = sizeService.getById(record.getSizeId());
         AssetType type = typeService.getById(record.getTypeId());
         return convertToVO(record, style, size, type);
+    }
+//TODO
+    @Override
+    public Resource getImageFile(Long id) {
+        GenerationRecord record = getById(id);
+        if (record == null || record.getDeleted() == 1) {
+            throw new BusinessException(ResultCode.RECORD_NOT_FOUND);
+        }
+        String realPath = record.getImageUrl().replaceFirst("/images", "");
+        File file = new File(imageBasePath, realPath);
+        return new FileSystemResource(file);
     }
 
     // ========== 私有方法 ==========

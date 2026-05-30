@@ -39,11 +39,11 @@ public class AssetStyleServiceImpl extends ServiceImpl<AssetStyleMapper, AssetSt
 
     @Override
     public List<AssetStyle> listActiveStyles() {
-        List<AssetStyle> cached = (List<AssetStyle>) redisTemplate.opsForValue().get(CACHE_KEY);
-        if (cached != null) {
-            return cached;
-        }
-        return refreshCache();
+        return lambdaQuery()
+                .eq(AssetStyle::getStatus, 1)
+                .eq(AssetStyle::getDeleted, 0)
+                .orderByAsc(AssetStyle::getSortOrder)
+                .list();
     }
 
     @Override
